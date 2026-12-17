@@ -1,0 +1,138 @@
+# Tracked 13F Institutional Managers (SEC EDGAR)
+# Edit directly, or use `ic-desk players follow <CIK>` / `ic-desk sources add-fund`.
+
+sec_user_agent: ""  # set by `ic-desk init --email you@example.com` (SEC requires a contact)
+
+funds:
+  - id: bridgewater
+    name: Bridgewater Associates, LP
+    cik: "0001350694"
+    manager: Ray Dalio / Nir Bar Dea
+    style: global-macro
+    notes: Largest global macro hedge fund; useful for broad regime & mega-cap/EM positioning.
+
+  - id: oaktree
+    name: Oaktree Capital Management, LP
+    cik: "0000949509"
+    manager: Howard Marks / Bruce Karsh
+    style: credit-value
+    notes: Deep value, distressed, cyclical/commodity & credit-adjacent equities.
+
+  - id: pershing_square
+    name: Pershing Square Capital Management, L.P.
+    cik: "0001336528"
+    manager: Bill Ackman
+    style: concentrated-quality
+    notes: Ultra-concentrated (8-12 positions), high-conviction multi-year compounders.
+
+  - id: berkshire
+    name: Berkshire Hathaway, Inc.
+    cik: "0001067983"
+    manager: Warren Buffett / Greg Abel / Ted Weschler / Todd Combs
+    style: value-compounder
+    notes: Long-duration moat businesses, energy, financials, and durable cash generators.
+
+  - id: duquesne
+    name: Duquesne Family Office LLC
+    cik: "0001536411"
+    manager: Stanley Druckenmiller
+    style: macro-growth
+    notes: Top macro-tactical investor; early inflections in semis, AI, commodities, and cycles.
+
+  - id: appaloosa
+    name: Appaloosa LP
+    cik: "0001656456"
+    manager: David Tepper
+    style: macro-opportunistic
+    notes: High-conviction macro & mega-cap tech/China/cyclical inflection trades.
+
+  - id: baupost
+    name: The Baupost Group, LLC
+    cik: "0001061768"
+    manager: Seth Klarman
+    style: deep-value
+    notes: Margin-of-safety value investing, spin-offs, special situations.
+
+  - id: third_point
+    name: Third Point LLC
+    cik: "0001040273"
+    manager: Dan Loeb
+    style: event-driven
+    notes: Catalyst-driven equities, activist/event situations, tech & industrials.
+
+  - id: coatue
+    name: Coatue Management LLC
+    cik: "0001135730"
+    manager: Philippe Laffont
+    style: tech-growth
+    notes: Premier technology, semiconductor, AI infrastructure, and software specialist.
+
+  - id: renaissance
+    name: Renaissance Technologies LLC
+    cik: "0001037389"
+    manager: Peter Brown
+    style: quantitative
+    notes: Premier systematic/quantitative hedge fund; broad statistical and factor-driven equity positioning.
+
+  - id: jane_street
+    name: Jane Street Group, LLC
+    cik: "0001595888"
+    manager: Quantitative Trading Desk
+    style: quant-market-maker
+    notes: Global quantitative trading firm and market maker; consolidated 13F reflects ETF/equity liquidity inventory, options hedging, and quant flows.
+
+  - id: susquehanna
+    name: Susquehanna International Group, LLP
+    cik: "0001446194"
+    manager: Jeff Yass / SIG Trading Desk
+    style: quant-market-maker
+    notes: Premier options market maker and quantitative liquidity provider; 13F stock/call/put books reflect options-flow hedging and liquidity inventory.
+
+  - id: two_sigma
+    name: Two Sigma Investments, LP
+    cik: "0001179392"
+    manager: John Overdeck / David Siegel
+    style: quantitative
+    notes: Systematic quantitative hedge fund; statistical/ML factor and momentum signals across thousands of equities.
+
+  - id: de_shaw
+    name: D. E. Shaw & Co., Inc.
+    cik: "0001009207"
+    manager: D. E. Shaw Executive Committee
+    style: quantitative
+    notes: Premier quantitative and hybrid multi-strategy hedge fund; combines systematic factor models with discretionary macro/credit.
+
+  - id: aqr
+    name: AQR Capital Management, LLC
+    cik: "0001167557"
+    manager: Cliff Asness
+    style: quantitative
+    notes: Systematic value, momentum, quality, and defensive factor investor; useful for tracking quantitative factor rotations.
+
+  - id: citadel_advisors
+    name: Citadel Advisors LLC
+    cik: "0001423053"
+    manager: Ken Griffin
+    style: multi-manager-pod
+    notes: Flagship multi-manager pod shop (plus market-making ecosystem); high-turnover market-neutral pods — prime gauge of institutional crowding and options-flow positioning.
+
+  - id: millennium
+    name: Millennium Management LLC
+    cik: "0001273087"
+    manager: Izzy Englander
+    style: multi-manager-pod
+    notes: Global multi-manager pod platform with strict stop-loss risk limits; heavy ownership signals pod-shop crowding and sharp earnings air-pocket risk.
+
+  - id: point72
+    name: Point72 Asset Management, L.P.
+    cik: "0001603466"
+    manager: Steve Cohen
+    style: multi-manager-pod
+    notes: Multi-manager L/S equity and Cubist systematic quant platform; tracks fast-money earnings-revision momentum and crowding.
+
+  - id: balyasny
+    name: Balyasny Asset Management L.P.
+    cik: "0001218710"
+    manager: Dmitry Balyasny
+    style: multi-manager-pod
+    notes: Multi-manager L/S equity and macro pod shop; useful for cross-checking pod-shop consensus and factor-unwind risk.

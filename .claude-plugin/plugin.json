@@ -1,0 +1,21 @@
+{
+  "name": "ic-desk",
+  "version": "0.2.0",
+  "description": "Investment Committee desk: who owns a stock, commodity or currency, what big players are doing and saying about it (SEC 13F for ~9,000 institutions, insiders, 13D/13G, CFTC positioning, verified quotes), and evidence-backed Bull, Bear and IC Decision memos plus a weekly market radar.",
+  "author": {
+    "name": "Franzr",
+    "url": "https://github.com/Franzr"
+  },
+  "keywords": [
+    "investing",
+    "13f",
+    "sec-edgar",
+    "hedge-funds",
+    "research",
+    "cftc",
+    "insider-trading"
+  ],
+  "homepage": "https://github.com/Franzr/ic-desk",
+  "repository": "https://github.com/Franzr/ic-desk",
+  "license": "MIT"
+}

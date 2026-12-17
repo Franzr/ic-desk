@@ -1,0 +1,193 @@
+# Non-equity assets: commodities, currencies, crypto, indices and rates.
+# Used by `ic-desk dossier <asset>` to find the right data for things that have no 13F holders of their own.
+#
+#   symbol:     Yahoo Finance symbol for price data
+#   aliases:    other names/tickers that resolve to this asset (case-insensitive)
+#   cot:        exact CFTC Commitments of Traders market name (the biggest contract)
+#   cot_report: commodity (disaggregated report) | financial (traders in financial futures)
+#   cot_note:   how to read the COT direction for this asset
+#   proxies:    US-listed ETFs/stocks whose 13F holders show institutional positioning. Use a ticker, or
+#               "TICKER=CUSIP" when the ticker can't be resolved automatically (some ETF families)
+#   voices:     big players worth listening to beyond 13F filers
+#
+# Edit freely; add assets the same way.
+
+assets:
+  gold:
+    name: Gold
+    asset_class: commodity
+    symbol: GC=F
+    aliases: [GOLD, XAU, XAUUSD, GC=F, GLD, IAU]
+    cot: "GOLD - COMMODITY EXCHANGE INC."
+    cot_report: commodity
+    proxies: [GLD, IAU, GDX]
+    voices:
+      - World Gold Council (central-bank and ETF demand data)
+      - Central banks buying reserves (PBoC, RBI, NBP, CBRT) via IMF/WGC data
+      - Bridgewater, Druckenmiller / Duquesne, Paulson, Sprott
+
+  silver:
+    name: Silver
+    asset_class: commodity
+    symbol: SI=F
+    aliases: [SILVER, XAG, XAGUSD, SI=F, SLV]
+    cot: "SILVER - COMMODITY EXCHANGE INC."
+    cot_report: commodity
+    proxies: [SLV, SIL]
+    voices: [The Silver Institute, Sprott, major miners (Pan American, Fresnillo)]
+
+  copper:
+    name: Copper
+    asset_class: commodity
+    symbol: HG=F
+    aliases: [COPPER, HG=F, CPER, COPX]
+    cot: "COPPER- #1 - COMMODITY EXCHANGE INC."
+    cot_report: commodity
+    proxies: [CPER, COPX=37954Y830, FCX, SCCO]
+    voices: [ICSG, Trafigura, Glencore, Goldman Sachs commodities research, Freeport-McMoRan management]
+
+  crude_oil:
+    name: Crude Oil (WTI)
+    asset_class: commodity
+    symbol: CL=F
+    aliases: [OIL, WTI, CRUDE, CRUDE OIL, CL=F, USO]
+    cot: "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE"
+    cot_report: commodity
+    proxies: [USO, XLE=81369Y506]
+    voices: [OPEC, IEA, EIA, Saudi Aramco, Vitol, Trafigura, Gunvor, Goldman Sachs commodities research]
+
+  natural_gas:
+    name: Natural Gas (Henry Hub)
+    asset_class: commodity
+    symbol: NG=F
+    aliases: [NATGAS, NATURAL GAS, NG=F, UNG]
+    cot: "NAT GAS NYME - NEW YORK MERCANTILE EXCHANGE"
+    cot_report: commodity
+    proxies: [UNG, EQT, LNG]
+    voices: [EIA, Cheniere, EQT management]
+
+  platinum:
+    name: Platinum
+    asset_class: commodity
+    symbol: PL=F
+    aliases: [PLATINUM, XPT, PL=F, PPLT]
+    cot: "PLATINUM - NEW YORK MERCANTILE EXCHANGE"
+    cot_report: commodity
+    proxies: [PPLT]
+    voices: [World Platinum Investment Council]
+
+  uranium:
+    name: Uranium
+    asset_class: commodity
+    symbol: URA
+    aliases: [URANIUM, U3O8, URA, URNM]
+    cot: ""
+    cot_report: commodity
+    proxies: [URA, URNM, CCJ]
+    voices: [Sprott Physical Uranium Trust, Cameco, Kazatomprom, UxC / TradeTech price reporters]
+
+  corn:
+    name: Corn
+    asset_class: commodity
+    symbol: ZC=F
+    aliases: [CORN, ZC=F]
+    cot: "CORN - CHICAGO BOARD OF TRADE"
+    cot_report: commodity
+    proxies: [CORN, DBA]
+    voices: [USDA WASDE]
+
+  soybeans:
+    name: Soybeans
+    asset_class: commodity
+    symbol: ZS=F
+    aliases: [SOYBEANS, SOY, ZS=F]
+    cot: "SOYBEANS - CHICAGO BOARD OF TRADE"
+    cot_report: commodity
+    proxies: [SOYB, DBA]
+    voices: [USDA WASDE]
+
+  usd_jpy:
+    name: USD/JPY
+    asset_class: fx
+    symbol: JPY=X
+    aliases: [USDJPY, USD/JPY, JPY, YEN, JPY=X, FXY]
+    cot: "JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE"
+    cot_report: financial
+    cot_note: "CFTC yen futures are long JPY: a net long position is a bet on a STRONGER yen (lower USD/JPY)."
+    proxies: [FXY=46138W107]
+    voices: [Bank of Japan, Japan Ministry of Finance (intervention), Federal Reserve]
+
+  eur_usd:
+    name: EUR/USD
+    asset_class: fx
+    symbol: EURUSD=X
+    aliases: [EURUSD, EUR/USD, EUR, EURO, EURUSD=X, FXE]
+    cot: "EURO FX - CHICAGO MERCANTILE EXCHANGE"
+    cot_report: financial
+    cot_note: "Net long euro futures = bet on a higher EUR/USD."
+    proxies: [FXE=46138K103]
+    voices: [European Central Bank, Federal Reserve]
+
+  gbp_usd:
+    name: GBP/USD
+    asset_class: fx
+    symbol: GBPUSD=X
+    aliases: [GBPUSD, GBP/USD, GBP, STERLING, POUND, GBPUSD=X, FXB]
+    cot: "BRITISH POUND - CHICAGO MERCANTILE EXCHANGE"
+    cot_report: financial
+    cot_note: "Net long sterling futures = bet on a higher GBP/USD."
+    proxies: [FXB=46138M109]
+    voices: [Bank of England]
+
+  usd_index:
+    name: US Dollar Index (DXY)
+    asset_class: fx
+    symbol: DX-Y.NYB
+    aliases: [DXY, USD, DOLLAR, US DOLLAR, DX-Y.NYB, UUP]
+    cot: "USD INDEX - ICE FUTURES U.S."
+    cot_report: financial
+    cot_note: "Net long = bet on a stronger dollar."
+    proxies: [UUP=46141D203]
+    voices: [Federal Reserve, US Treasury]
+
+  usd_mxn:
+    name: USD/MXN
+    asset_class: fx
+    symbol: MXN=X
+    aliases: [USDMXN, USD/MXN, MXN, PESO, MXN=X]
+    cot: "MEXICAN PESO - CHICAGO MERCANTILE EXCHANGE"
+    cot_report: financial
+    cot_note: "CFTC peso futures are long MXN: a net long position is a bet on a STRONGER peso (lower USD/MXN)."
+    proxies: [EWW=464286822]
+    voices: [Banco de Mexico, Federal Reserve]
+
+  bitcoin:
+    name: Bitcoin
+    asset_class: crypto
+    symbol: BTC-USD
+    aliases: [BITCOIN, BTC, BTCUSD, BTC-USD, IBIT, FBTC]
+    cot: "BITCOIN - CHICAGO MERCANTILE EXCHANGE"
+    cot_report: financial
+    proxies: [IBIT, FBTC, MSTR]
+    voices: [BlackRock (IBIT), Fidelity Digital Assets, Strategy (MicroStrategy), Coinbase]
+
+  sp500:
+    name: S&P 500
+    asset_class: index
+    symbol: ^GSPC
+    aliases: [SP500, S&P 500, S&P, SPX, ^GSPC, ES=F]
+    cot: "S&P 500 Consolidated - CHICAGO MERCANTILE EXCHANGE"
+    cot_report: financial
+    proxies: [SPY, IVV, VOO]
+    voices: [Federal Reserve, Goldman Sachs / Morgan Stanley strategy, Bridgewater, Oaktree memos]
+
+  ust_10y:
+    name: US 10-Year Treasury
+    asset_class: rates
+    symbol: ^TNX
+    aliases: [UST10Y, 10Y, TREASURIES, TEN YEAR, ^TNX, TLT, IEF]
+    cot: "UST 10Y NOTE - CHICAGO BOARD OF TRADE"
+    cot_report: financial
+    cot_note: "Net long note futures = bet on LOWER yields (higher bond prices)."
+    proxies: [TLT, IEF]
+    voices: [Federal Reserve, US Treasury refunding statements, PIMCO, Bridgewater, Druckenmiller]

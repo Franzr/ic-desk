@@ -1,0 +1,35 @@
+[project]
+name = "ic-desk"
+version = "0.2.0"
+description = "Investment Committee Desk: who owns an asset, what big players are doing and saying, and Bull/Bear/IC memos built on SEC 13F, insider, 13D/G and CFTC data"
+requires-python = ">=3.11"
+license = "MIT"
+readme = "README.md"
+dependencies = [
+    "beautifulsoup4>=4.12.0",
+    "duckdb>=2.0.1",
+    "pypdf>=5.0.0",
+    "pyyaml>=6.0.2",
+    "requests>=2.32.0",
+    "yfinance>=0.2.50",
+]
+
+[project.scripts]
+ic-desk = "ic_desk.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ic_desk"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[project.urls]
+Homepage = "https://github.com/Franzr/ic-desk"

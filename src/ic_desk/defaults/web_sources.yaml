@@ -1,0 +1,63 @@
+# Preferred Web Research Sources & Highest-Priority Regulatory Filings by Asset Class
+# Bull, Bear, and IC Synthesis agents treat these filings and data feeds as highest priority.
+
+highest_priority_filings:
+  equities:
+    - Form 13F-HR (Quarterly institutional long & options positioning across tracked funds)
+    - Form 4 (Insider buying & selling — cluster C-suite buys vs. heavy selling into strength)
+    - Schedule 13D & 13G (5%+ activist stakes, board letters, and passive institutional crossings)
+    - Form 8-K & 6-K (Real-time material events, guidance updates, M&A, executive/auditor departures)
+    - Form 10-K / 10-Q / 20-F (Item 1A Risk Factor diffs, customer concentration, footnotes, RPO/backlog, off-balance-sheet items)
+    - FINRA Short Interest (Bi-monthly short interest & days-to-cover) & Form SHO (SEC large short position disclosures)
+    - EU / UK Public Short Disclosures (ESMA & FCA mandatory disclosures of net short positions >= 0.5% — tracks Citadel, Millennium, AQR, Bridgewater, D.E. Shaw shorts with 1-day lag)
+    - Form N-PORT (Mutual fund & ETF holdings — including non-U.S. equities, corporate bonds, and derivatives) & Form ADV (Hedge fund gross/net leverage & AUM shifts)
+    - Prime Brokerage Crowding & Positioning Reports (Goldman Sachs Prime Services, Morgan Stanley PB, JPMorgan Positioning Intelligence via FT/Bloomberg/Reuters)
+    - Options Flow, Put/Call Skew & 13F Options Tables (--include-options for market-maker & pod-shop hedging skew)
+  commodities_and_fx:
+    - CFTC Commitment of Traders / COT (Weekly Disaggregated Commodities & Traders in Financial Futures positioning — also tracks CTA/macro equity & rates futures)
+
+asset_classes:
+  stock:
+    primary_filings:
+      - SEC EDGAR Form 13F-HR (Tracked institutional funds)
+      - SEC EDGAR Form 4 (Insider transactions)
+      - SEC EDGAR Schedule 13D & 13G (5%+ beneficial ownership & activists)
+      - SEC EDGAR Form 8-K & 6-K (Material events & foreign private issuer updates)
+      - SEC EDGAR Form 10-K / 10-Q / 20-F (Item 1A Risk Factors & Footnotes)
+      - FINRA Bi-Monthly Short Interest & SEC Form SHO (Large short position disclosures)
+      - SEC EDGAR Form N-PORT (Mutual fund & ETF holdings across equities, foreign shares & credit)
+      - Company Investor Relations (earnings releases, transcripts, investor day decks)
+    preferred_publications:
+      - Financial Times
+      - Reuters
+      - Bloomberg
+      - Wall Street Journal
+      - SemiAnalysis (for semiconductors / AI hardware)
+      - Stratechery (for tech / platforms)
+
+  commodity:
+    primary_data:
+      - CFTC Commitment of Traders (COT — Disaggregated Managed Money vs. Producer/Merchant positioning) [HIGHEST PRIORITY]
+      - EIA (Energy Information Administration)
+      - IEA (International Energy Agency)
+      - OPEC Monthly Oil Market Report
+      - World Gold Council / ICSG / LME / USGS (for metals)
+      - USDA WASDE (for agriculture)
+    preferred_publications:
+      - Reuters Commodities
+      - Financial Times
+      - S&P Global Commodity Insights
+      - Bloomberg Commodities
+
+  fx:
+    primary_data:
+      - CFTC Commitment of Traders (COT — Traders in Financial Futures / IMM Leveraged Funds vs. Asset Managers) [HIGHEST PRIORITY]
+      - Federal Reserve / ECB / Bank of Japan / Bank of England statements & minutes
+      - FRED (interest rate differentials, CPI, real yields, current account)
+      - BIS (Bank for International Settlements)
+      - IMF World Economic Outlook
+    preferred_publications:
+      - Financial Times
+      - Reuters FX
+      - Bloomberg Macro
+      - Bridgewater Research

@@ -1,0 +1,21 @@
+# Your holdings and IC watchlist.
+# Edit directly, use `ic-desk portfolio set/remove`, or ask Claude
+# (e.g. "I bought 50 shares of AAPL at $300" or "add copper to my watchlist").
+#
+# Example entry:
+#  - symbol: AAPL
+#    name: Apple Inc.
+#    asset_class: stock          # stock | etf | commodity | fx | crypto | index | rates
+#    status: WATCHLIST           # CORE | STARTER | WATCHLIST
+#    quantity: 0.0
+#    avg_cost: 0.0
+#    target_weight_pct: 5.0
+#    memo_path: ""               # link to the IC decision memo
+#    issuer_query: "037833100"   # CUSIP or name for 13F lookups
+#    cot_market: ""              # CFTC market for commodities / FX
+#    price_triggers: {buy_below: 305.0, stop_below: null, sell_above: 380.0}
+#    qualitative_tripwires: ["Services growth re-accelerates above 12%"]
+#    notes: ""
+
+base_currency: USD
+positions: []

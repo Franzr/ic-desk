@@ -1,0 +1,17 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+.DS_Store
+
+# Personal working data when this repository is used as your IC Desk home.
+# Shipped defaults live in src/ic_desk/defaults/; `ic-desk init` copies them to ~/.ic-desk.
+/config/
+/data/
+/reports/
+/library/*
+!/library/README.md

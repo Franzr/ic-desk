@@ -1,0 +1,59 @@
+# Recurring Investor Letters, Memos & Macro Updates
+# Add public URLs (pages or RSS feeds) here, or drop PDFs directly into library/.
+
+letters:
+  - id: oaktree_memos
+    fund: Oaktree Capital Management
+    author: Howard Marks
+    url: https://www.oaktreecapital.com/insights/memos
+    cadence: irregular
+    focus: [macro, credit, market-cycles, valuation]
+
+  - id: bridgewater_research
+    fund: Bridgewater Associates
+    author: Bridgewater Research
+    url: https://www.bridgewater.com/research-and-insights
+    cadence: weekly-monthly
+    focus: [macro, currencies, commodities, central-banks, geopolitics]
+
+  - id: pershing_square_letters
+    fund: Pershing Square
+    author: Bill Ackman
+    url: https://pershingsquareholdings.com/company-reports/letters-to-shareholders/
+    cadence: semi-annual
+    focus: [concentrated-equities, quality-compounders, macro-hedges]
+
+  - id: berkshire_letters
+    fund: Berkshire Hathaway
+    author: Warren Buffett
+    url: https://www.berkshirehathaway.com/letters/letters.html
+    cadence: annual
+    focus: [equities, insurance, energy, capital-allocation]
+
+  - id: third_point_letters
+    fund: Third Point
+    author: Dan Loeb
+    url: https://www.thirdpoint.com/letters
+    cadence: quarterly
+    focus: [event-driven, tech, industrials, macro]
+
+  - id: gmo_insights
+    fund: GMO
+    author: Jeremy Grantham / Ben Inker
+    url: https://www.gmo.com/americas/research-library/
+    cadence: quarterly
+    focus: [valuation, commodities, emerging-markets, macro]
+
+  - id: aqr_insights
+    fund: AQR Capital Management
+    author: Cliff Asness / AQR Research
+    url: https://www.aqr.com/Insights
+    cadence: monthly-quarterly
+    focus: [quantitative, factors, momentum, value, macro-crowding]
+
+  - id: citadel_securities_insights
+    fund: Citadel Securities
+    author: Citadel Securities Market Structure & Macro Desk
+    url: https://www.citadelsecurities.com/news-and-insights/
+    cadence: monthly
+    focus: [market-structure, options-flow, retail-vs-institutional-flows, liquidity]

@@ -1,0 +1,166 @@
+# Research firms the desk tracks for the dossier's "Research from major firms" section.
+#
+# What the desk can actually see:
+#   - ratings & price targets for stocks: Yahoo Finance's upgrade/downgrade history (all firms, free)
+#   - public research: each firm's own insights pages (listed under `public`), searched by the agent
+#   - client-only reports (most sell-side notes): only through press coverage, recorded as "reported"
+#
+#   category:    sell_side | asset_manager | alternatives | independent | crypto | official
+#   yahoo_names: how the firm appears in Yahoo's upgrades/downgrades (to match ratings to the firm)
+#   public:      public research sites (domain or page) and flagship series worth searching
+#   covers:      equities, tech, semis, ai, internet, energy, commodities, metals, fx, rates, macro, crypto, credit
+#   access:      public | mixed | client_only
+#   priority:    1 = always look for its view; 2 = when relevant; 3 = optional
+
+firms:
+  # --- Global sell-side banks (equity research, strategy, commodities, FX) ---
+  - {id: goldman_sachs, name: Goldman Sachs, category: sell_side, yahoo_names: [Goldman Sachs], priority: 1, access: mixed,
+     covers: [equities, tech, internet, ai, macro, commodities, fx, rates, credit],
+     public: [goldmansachs.com/insights, "Top of Mind", "Exchanges podcast", "Briefings"]}
+  - {id: morgan_stanley, name: Morgan Stanley, category: sell_side, yahoo_names: [Morgan Stanley], priority: 1, access: mixed,
+     covers: [equities, tech, internet, ai, macro, commodities, fx, rates, crypto],
+     public: [morganstanley.com/insights, "Thoughts on the Market podcast"]}
+  - {id: jpmorgan, name: J.P. Morgan, category: sell_side, yahoo_names: [JP Morgan, JPMorgan], priority: 1, access: mixed,
+     covers: [equities, tech, internet, ai, macro, commodities, fx, rates, crypto, credit],
+     public: [jpmorgan.com/insights/global-research, "Big Ideas"]}
+  - {id: bofa, name: BofA Global Research, category: sell_side, yahoo_names: [B of A Securities, BofA Securities, Bank of America], priority: 1, access: mixed,
+     covers: [equities, tech, internet, macro, commodities, fx, rates],
+     public: [institute.bankofamerica.com, "Global Fund Manager Survey (via press)"]}
+  - {id: citi, name: Citi Research, category: sell_side, yahoo_names: [Citigroup, Citi], priority: 1, access: mixed,
+     covers: [equities, tech, internet, macro, commodities, metals, fx],
+     public: [citigroup.com/global/insights, "Citi GPS"]}
+  - {id: ubs, name: UBS, category: sell_side, yahoo_names: [UBS], priority: 1, access: mixed,
+     covers: [equities, tech, internet, macro, commodities, fx, rates],
+     public: [ubs.com/global/en/wealthmanagement/insights, "CIO House View"]}
+  - {id: barclays, name: Barclays, category: sell_side, yahoo_names: [Barclays], priority: 2, access: client_only,
+     covers: [equities, tech, internet, macro, fx, rates], public: []}
+  - {id: deutsche_bank, name: Deutsche Bank Research, category: sell_side, yahoo_names: [Deutsche Bank], priority: 2, access: mixed,
+     covers: [equities, macro, fx, rates, credit], public: [dbresearch.com, "Jim Reid daily (via press)"]}
+  - {id: wells_fargo, name: Wells Fargo, category: sell_side, yahoo_names: [Wells Fargo], priority: 2, access: mixed,
+     covers: [equities, tech, internet, macro], public: [wellsfargoadvisors.com/research-analysis, "Wells Fargo Investment Institute"]}
+  - {id: hsbc, name: HSBC, category: sell_side, yahoo_names: [HSBC], priority: 2, access: client_only,
+     covers: [equities, macro, fx, commodities], public: []}
+  - {id: bnp_exane, name: BNP Paribas Exane, category: sell_side, yahoo_names: [BNP Paribas Exane, Exane BNP Paribas], priority: 3, access: client_only,
+     covers: [equities, tech], public: []}
+  - {id: societe_generale, name: Societe Generale, category: sell_side, yahoo_names: [Societe Generale], priority: 3, access: client_only,
+     covers: [equities, macro, commodities], public: []}
+  - {id: nomura, name: Nomura, category: sell_side, yahoo_names: [Nomura, Nomura Instinet], priority: 3, access: client_only,
+     covers: [equities, fx, rates, macro], public: []}
+  - {id: macquarie, name: Macquarie, category: sell_side, yahoo_names: [Macquarie], priority: 2, access: mixed,
+     covers: [equities, commodities, metals, energy], public: [macquarie.com/insights]}
+
+  # --- Specialist / independent equity research (often the sharpest single-stock views) ---
+  - {id: bernstein, name: Bernstein (Societe Generale), category: sell_side, yahoo_names: [Bernstein, Sanford C. Bernstein], priority: 1, access: client_only,
+     covers: [equities, tech, internet, ai, semis, crypto], public: []}
+  - {id: evercore_isi, name: Evercore ISI, category: sell_side, yahoo_names: [Evercore ISI Group, Evercore ISI], priority: 2, access: client_only,
+     covers: [equities, tech, internet, macro], public: []}
+  - {id: wolfe, name: Wolfe Research, category: sell_side, yahoo_names: [Wolfe Research], priority: 2, access: client_only,
+     covers: [equities, tech, macro], public: []}
+  - {id: moffettnathanson, name: MoffettNathanson, category: independent, yahoo_names: [MoffettNathanson], priority: 2, access: client_only,
+     covers: [equities, internet, media, telecom], public: []}
+  - {id: new_street, name: New Street Research, category: independent, yahoo_names: [New Street Research], priority: 3, access: client_only,
+     covers: [equities, tech, telecom, ai], public: []}
+  - {id: redburn, name: Redburn Atlantic, category: independent, yahoo_names: [Redburn Atlantic, Redburn], priority: 3, access: client_only,
+     covers: [equities, tech], public: []}
+  - {id: jefferies, name: Jefferies, category: sell_side, yahoo_names: [Jefferies], priority: 2, access: client_only,
+     covers: [equities, tech, internet, macro], public: []}
+  - {id: rbc, name: RBC Capital Markets, category: sell_side, yahoo_names: [RBC Capital], priority: 2, access: client_only,
+     covers: [equities, tech, internet, energy], public: []}
+  - {id: piper_sandler, name: Piper Sandler, category: sell_side, yahoo_names: [Piper Sandler], priority: 2, access: client_only,
+     covers: [equities, internet, tech], public: ["Ad Buyer Survey / Taking Stock With Teens (via press)"]}
+  - {id: td_cowen, name: TD Cowen, category: sell_side, yahoo_names: [TD Cowen, Cowen & Co.], priority: 3, access: client_only,
+     covers: [equities, tech, internet, crypto], public: []}
+  - {id: mizuho, name: Mizuho, category: sell_side, yahoo_names: [Mizuho], priority: 3, access: client_only, covers: [equities, tech, semis], public: []}
+  - {id: morningstar, name: Morningstar, category: independent, yahoo_names: [Morningstar], priority: 2, access: mixed,
+     covers: [equities], public: [morningstar.com/stocks, "fair value estimates"]}
+  - {id: cfra, name: CFRA, category: independent, yahoo_names: [CFRA], priority: 3, access: client_only, covers: [equities], public: []}
+
+  # --- Asset managers and investment institutes (public outlooks, themes, allocation views) ---
+  - {id: blackrock, name: BlackRock Investment Institute, category: asset_manager, yahoo_names: [], priority: 1, access: public,
+     covers: [equities, ai, macro, rates, fx, commodities, crypto],
+     public: [blackrock.com/corporate/insights/blackrock-investment-institute, "Weekly commentary", "Global Outlook", "Mega forces"]}
+  - {id: vanguard, name: Vanguard, category: asset_manager, yahoo_names: [], priority: 2, access: public,
+     covers: [equities, macro, rates], public: [corporate.vanguard.com, "Vanguard Economic and Market Outlook"]}
+  - {id: jpm_am, name: J.P. Morgan Asset Management, category: asset_manager, yahoo_names: [], priority: 1, access: public,
+     covers: [equities, ai, macro, rates, fx, commodities],
+     public: [am.jpmorgan.com, "Eye on the Market (Michael Cembalest)", "Guide to the Markets", "Long-Term Capital Market Assumptions"]}
+  - {id: gsam, name: Goldman Sachs Asset Management, category: asset_manager, yahoo_names: [], priority: 2, access: public,
+     covers: [equities, macro, rates], public: [am.gs.com/en-us/advisors/insights]}
+  - {id: fidelity, name: Fidelity Investments, category: asset_manager, yahoo_names: [], priority: 2, access: public,
+     covers: [equities, macro, crypto], public: [institutional.fidelity.com, fidelity.com/learning-center, "Jurrien Timmer"]}
+  - {id: capital_group, name: Capital Group, category: asset_manager, yahoo_names: [], priority: 2, access: public,
+     covers: [equities, tech, macro], public: [capitalgroup.com/advisor/insights]}
+  - {id: pimco, name: PIMCO, category: asset_manager, yahoo_names: [], priority: 2, access: public,
+     covers: [rates, credit, macro, fx], public: [pimco.com/insights, "Cyclical Outlook", "Secular Outlook"]}
+  - {id: ssga, name: State Street Global Advisors, category: asset_manager, yahoo_names: [], priority: 3, access: public,
+     covers: [equities, macro, commodities], public: [ssga.com/us/en/institutional/insights]}
+  - {id: t_rowe, name: T. Rowe Price, category: asset_manager, yahoo_names: [], priority: 3, access: public,
+     covers: [equities, tech, macro], public: [troweprice.com/insights]}
+  - {id: wellington, name: Wellington Management, category: asset_manager, yahoo_names: [], priority: 3, access: public,
+     covers: [equities, macro], public: [wellington.com/en-us/institutional/insights]}
+  - {id: invesco, name: Invesco, category: asset_manager, yahoo_names: [], priority: 3, access: public,
+     covers: [equities, macro, commodities], public: [invesco.com/us/en/insights]}
+  - {id: franklin, name: Franklin Templeton Institute, category: asset_manager, yahoo_names: [], priority: 3, access: public,
+     covers: [equities, macro, rates], public: [franklintempleton.com/insights]}
+  - {id: amundi, name: Amundi Investment Institute, category: asset_manager, yahoo_names: [], priority: 3, access: public,
+     covers: [equities, macro, fx], public: [research-center.amundi.com]}
+  - {id: schroders, name: Schroders, category: asset_manager, yahoo_names: [], priority: 3, access: public,
+     covers: [equities, macro], public: [schroders.com/en/insights]}
+
+  # --- Hedge funds, PE and alternatives with public letters/commentary ---
+  - {id: bridgewater, name: Bridgewater Associates, category: alternatives, yahoo_names: [], priority: 1, access: mixed,
+     covers: [macro, rates, fx, commodities, equities, ai], public: [bridgewater.com/research-and-insights]}
+  - {id: oaktree, name: Oaktree (Howard Marks), category: alternatives, yahoo_names: [], priority: 1, access: public,
+     covers: [macro, credit, equities], public: [oaktreecapital.com/insights/memos]}
+  - {id: apollo, name: Apollo (Torsten Slok), category: alternatives, yahoo_names: [], priority: 1, access: public,
+     covers: [macro, credit, rates, ai], public: [apolloacademy.com, "The Daily Spark"]}
+  - {id: kkr, name: KKR, category: alternatives, yahoo_names: [], priority: 2, access: public,
+     covers: [macro, ai, credit], public: [kkr.com/insights, "Henry McVey outlook"]}
+  - {id: blackstone, name: Blackstone, category: alternatives, yahoo_names: [], priority: 2, access: public,
+     covers: [macro, ai, credit], public: [blackstone.com/insights]}
+  - {id: man_group, name: Man Group, category: alternatives, yahoo_names: [], priority: 3, access: public,
+     covers: [macro, equities, commodities], public: [man.com/insights]}
+  - {id: aqr, name: AQR, category: alternatives, yahoo_names: [], priority: 3, access: public,
+     covers: [equities, macro, factors], public: [aqr.com/insights, "Cliff's Perspective"]}
+  - {id: gmo, name: GMO, category: alternatives, yahoo_names: [], priority: 2, access: public,
+     covers: [equities, macro, commodities], public: [gmo.com/americas/research-library]}
+  - {id: berkshire, name: Berkshire Hathaway, category: alternatives, yahoo_names: [], priority: 2, access: public,
+     covers: [equities], public: [berkshirehathaway.com/letters/letters.html]}
+  - {id: third_point, name: Third Point, category: alternatives, yahoo_names: [], priority: 3, access: mixed,
+     covers: [equities], public: [thirdpoint.com/letters, "letters via press"]}
+
+  # --- Independent specialists and data providers ---
+  - {id: semianalysis, name: SemiAnalysis, category: independent, yahoo_names: [], priority: 2, access: mixed,
+     covers: [semis, ai, tech], public: [semianalysis.com]}
+  - {id: stratechery, name: Stratechery (Ben Thompson), category: independent, yahoo_names: [], priority: 3, access: mixed,
+     covers: [tech, internet, ai], public: [stratechery.com]}
+  - {id: epoch_ai, name: Epoch AI, category: independent, yahoo_names: [], priority: 3, access: public,
+     covers: [ai], public: [epoch.ai]}
+
+  # --- Crypto research ---
+  - {id: fidelity_digital, name: Fidelity Digital Assets, category: crypto, yahoo_names: [], priority: 1, access: public,
+     covers: [crypto], public: [fidelitydigitalassets.com/research-and-insights]}
+  - {id: bitwise, name: Bitwise, category: crypto, yahoo_names: [], priority: 1, access: public,
+     covers: [crypto], public: [bitwiseinvestments.com/crypto-market-insights]}
+  - {id: galaxy, name: Galaxy Research, category: crypto, yahoo_names: [], priority: 2, access: public,
+     covers: [crypto], public: [galaxy.com/insights/research]}
+  - {id: grayscale, name: Grayscale Research, category: crypto, yahoo_names: [], priority: 2, access: public,
+     covers: [crypto], public: [grayscale.com/research]}
+  - {id: twentyone_shares, name: 21Shares, category: crypto, yahoo_names: [], priority: 3, access: public,
+     covers: [crypto], public: [21shares.com/en-us/insights]}
+  - {id: coinbase_inst, name: Coinbase Institutional, category: crypto, yahoo_names: [], priority: 3, access: public,
+     covers: [crypto], public: [coinbase.com/institutional/research-insights]}
+
+  # --- Official and agency sources (macro, commodities) ---
+  - {id: fed, name: Federal Reserve, category: official, yahoo_names: [], priority: 1, access: public,
+     covers: [macro, rates, fx], public: [federalreserve.gov]}
+  - {id: imf, name: IMF, category: official, yahoo_names: [], priority: 3, access: public,
+     covers: [macro, fx], public: [imf.org/en/Publications]}
+  - {id: bis, name: Bank for International Settlements, category: official, yahoo_names: [], priority: 3, access: public,
+     covers: [macro, fx, crypto], public: [bis.org]}
+  - {id: iea, name: International Energy Agency, category: official, yahoo_names: [], priority: 2, access: public,
+     covers: [energy, commodities, ai], public: [iea.org/reports]}
+  - {id: eia, name: US Energy Information Administration, category: official, yahoo_names: [], priority: 2, access: public,
+     covers: [energy, commodities], public: [eia.gov]}
+  - {id: wgc, name: World Gold Council, category: official, yahoo_names: [], priority: 2, access: public,
+     covers: [metals, commodities], public: [gold.org/goldhub/research]}
